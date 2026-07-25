@@ -1,0 +1,522 @@
+/* ============================================
+   Tokens
+   ============================================ */
+:root {
+  --bg-deep: #0f1115;
+  --bg-panel: #171a21;
+  --bg-panel-alt: #1d212a;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  --text-primary: #f2f4f8;
+  --text-muted: #8b93a5;
+
+  --accent-violet: #7c5cff;
+  --accent-violet-soft: rgba(124, 92, 255, 0.18);
+
+  --win: #34d399;
+  --win-soft: rgba(52, 211, 153, 0.15);
+  --lose: #f8686f;
+  --lose-soft: rgba(248, 104, 111, 0.15);
+  --tie: #f5b942;
+  --tie-soft: rgba(245, 185, 66, 0.15);
+
+  --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-round: 999px;
+}
+
+/* ============================================
+   Light theme overrides
+   ============================================ */
+:root[data-theme="light"] {
+  --bg-deep: #eef0f5;
+  --bg-panel: #ffffff;
+  --bg-panel-alt: #f4f5f9;
+  --border-subtle: rgba(15, 17, 21, 0.09);
+
+  --text-primary: #14161b;
+  --text-muted: #6b7280;
+
+  --accent-violet: #6d4bff;
+  --accent-violet-soft: rgba(109, 75, 255, 0.12);
+
+  --win: #159569;
+  --win-soft: rgba(21, 149, 105, 0.12);
+  --lose: #e0393f;
+  --lose-soft: rgba(224, 57, 63, 0.12);
+  --tie: #c98a12;
+  --tie-soft: rgba(201, 138, 18, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(124, 92, 255, 0.12), transparent 55%),
+    var(--bg-deep);
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================
+   Layout shell
+   ============================================ */
+.arena {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px 32px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+:root[data-theme="light"] .arena {
+  box-shadow: 0 30px 60px -30px rgba(20, 22, 27, 0.18);
+}
+
+/* ============================================
+   Theme toggle
+   ============================================ */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--accent-violet);
+  border-color: var(--accent-violet);
+}
+
+.theme-toggle:active {
+  transform: scale(0.92);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-violet);
+  outline-offset: 2px;
+}
+
+.theme-toggle-icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+
+.theme-toggle-icon svg {
+  position: absolute;
+  inset: 0;
+  width: 18px;
+  height: 18px;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+/* Dark mode (default): show the sun (click to go light) */
+.icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+.icon-moon {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.5);
+}
+
+/* Light mode: show the moon (click to go dark) */
+:root[data-theme="light"] .icon-sun {
+  opacity: 0;
+  transform: rotate(60deg) scale(0.5);
+}
+:root[data-theme="light"] .icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* ============================================
+   Hero
+   ============================================ */
+.hero {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-violet);
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.9rem;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  margin: 0;
+}
+
+h1 .dot {
+  color: var(--accent-violet);
+  padding: 0 4px;
+}
+
+/* ============================================
+   Stage: player vs computer picks
+   ============================================ */
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.pick {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pick-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pick-icon {
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-round);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pick-icon.pulse-win {
+  border-color: var(--win);
+  box-shadow: 0 0 0 6px var(--win-soft);
+  animation: pop 0.4s ease;
+}
+
+.pick-icon.pulse-lose {
+  border-color: var(--lose);
+  box-shadow: 0 0 0 6px var(--lose-soft);
+  animation: pop 0.4s ease;
+}
+
+.pick-icon.pulse-tie {
+  border-color: var(--tie);
+  box-shadow: 0 0 0 6px var(--tie-soft);
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.vs-ring {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-violet-soft);
+  border: 1px solid rgba(124, 92, 255, 0.35);
+  position: relative;
+}
+
+.vs-ring::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(124, 92, 255, 0.2);
+  animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.vs-text {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  color: var(--accent-violet);
+}
+
+/* ============================================
+   Result banner
+   ============================================ */
+.result-banner {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  min-height: 1.4em;
+  margin: 0 0 26px;
+  transition: color 0.25s ease;
+}
+
+.result-banner.win { color: var(--win); }
+.result-banner.lose { color: var(--lose); }
+.result-banner.tie { color: var(--tie); }
+
+.result-banner.match-final {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  animation: pop 0.4s ease;
+}
+
+.round-tracker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: -18px 0 24px;
+}
+
+.arena.match-over .choices {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.arena.match-over .reset-btn {
+  margin-top: 22px;
+  color: var(--accent-violet);
+  border: 1px solid rgba(124, 92, 255, 0.35);
+  background: var(--accent-violet-soft);
+  animation: pop 0.5s ease;
+}
+
+/* ============================================
+   Choice buttons
+   ============================================ */
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.choice-btn {
+  flex: 1;
+  max-width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 8px 14px;
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.choice-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-violet);
+  background: var(--accent-violet-soft);
+}
+
+.choice-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.choice-btn:focus-visible {
+  outline: 2px solid var(--accent-violet);
+  outline-offset: 3px;
+}
+
+.choice-btn:disabled {
+  cursor: default;
+  opacity: 0.5;
+  transform: none;
+}
+
+.choice-emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.choice-name {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Scoreboard
+   ============================================ */
+.scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.score-card {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.score-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.score-value {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  min-width: 1.2ch;
+}
+
+#playerScore { color: var(--win); }
+#computerScoreDisplay { color: var(--lose); }
+
+.score-divider {
+  color: var(--border-subtle);
+  font-size: 1.2rem;
+}
+
+/* ============================================
+   Reset button
+   ============================================ */
+.reset-btn {
+  margin-top: 22px;
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: var(--radius-round);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.reset-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-panel-alt);
+}
+
+.reset-btn:focus-visible {
+  outline: 2px solid var(--accent-violet);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 480px) {
+  .arena {
+    padding: 32px 20px 26px;
+  }
+
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  .pick-icon {
+    width: 64px;
+    height: 64px;
+    font-size: 1.8rem;
+  }
+
+  .choice-emoji {
+    font-size: 1.7rem;
+  }
+
+  .choices {
+    gap: 10px;
+  }
+
+  .choice-btn {
+    padding: 16px 4px 10px;
+  }
+}
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .vs-ring::before {
+    animation: none;
+  }
+  .pick-icon.pulse-win,
+  .pick-icon.pulse-lose,
+  .pick-icon.pulse-tie {
+    animation: none;
+  }
+  .choice-btn:hover {
+    transform: none;
+  }
+}
